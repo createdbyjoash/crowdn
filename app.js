@@ -59,7 +59,7 @@ const app = {
         const main = document.getElementById('main-view');
         main.innerHTML = `
             <section class="content-section" style="padding-top: 120px;">
-                <button class="btn-secondary" onclick="app.navigate('home')" style="margin-bottom: 20px;">← Back / Retour</button>
+                <button class="btn-secondary" onclick="app.navigate('home')" style="margin-bottom: 20px;">← Back</button>
                 <div style="display: flex; flex-wrap: wrap; gap: 40px;">
                     <div style="flex: 1; min-width: 300px;">
                         <h1 style="font-size: 3.5rem; margin-bottom: 10px;">${c.artist}</h1>
@@ -219,10 +219,7 @@ const app = {
             `;
             const assignment = this.state.concerts.find(c => c.id === 3);
             content.innerHTML = `
-                <h1 class="label-bilingual">
-                    <span class="lang-primary">Jury Assessment</span>
-                    <span class="lang-secondary">Évaluation du Jury</span>
-                </h1>
+                <h1>Jury Assessment</h1>
                 <div class="card" style="margin-top: 20px; padding: 20px;">
                     <h3>${assignment.artist}</h3>
                     <p style="color: var(--text-gray); margin-bottom: 20px;">${assignment.venue} • ${assignment.date}</p>
@@ -235,7 +232,7 @@ const app = {
                             </div>
                         `).join('')}
                         <div class="form-group">
-                            <label>Private Comments (Fr: Commentaires Privés)</label>
+                            <label>Private Comments</label>
                             <textarea id="jury-comment" style="width: 100%; background: var(--bg-color); border: 1px solid var(--accent-gold-dim); color: white; padding: 10px;"></textarea>
                         </div>
                         <button class="btn-primary" onclick="app.handleJurySubmit(event)">Submit Evaluation</button>
@@ -256,10 +253,7 @@ const app = {
     renderAdmin() {
         const content = document.getElementById('dashboard-content');
         content.innerHTML = `
-                <h1 class="label-bilingual">
-                    <span class="lang-primary">Admin Control</span>
-                    <span class="lang-secondary">Contrôle Administrateur</span>
-                </h1>
+                <h1>Admin Control</h1>
                 
                 <div class="card" style="margin-top: 20px; padding: 20px;">
                     <h3>Add New Concert</h3>
@@ -339,10 +333,7 @@ const app = {
         if (sub === 'browse' || sub === 'rankings') {
             const isRankings = sub === 'rankings';
             content.innerHTML = `
-                <h1 class="label-bilingual">
-                    <span class="lang-primary">${isRankings ? 'Public Rankings' : 'Browse Concerts'}</span>
-                    <span class="lang-secondary">${isRankings ? 'Classements Publics' : 'Explorer les Concerts'}</span>
-                </h1>
+                <h1>${isRankings ? 'Public Rankings' : 'Browse Concerts'}</h1>
                 <div class="grid">
                     ${this.state.concerts
                         .filter(c => isRankings ? c.score : true)
@@ -362,10 +353,7 @@ const app = {
             `;
         } else if (sub === 'agenda') {
             content.innerHTML = `
-                <h1 class="label-bilingual">
-                    <span class="lang-primary">Personal Agenda</span>
-                    <span class="lang-secondary">Mon Agenda</span>
-                </h1>
+                <h1>Personal Agenda</h1>
                 <p style="margin-top: 20px; color: var(--text-gray);">You have 0 saved concerts in your agenda.</p>
             `;
         }
